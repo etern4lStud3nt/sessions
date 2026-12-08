@@ -20,7 +20,7 @@
         <span>⚠️ Notifications are disabled. You won't get alerts when sessions end.</span>
         <button id="dismiss-notification" aria-label="Dismiss notification">&times;</button>
     </div>
-    <a href="{{ url_for('history') }}">View session history</a>
+    <a href="{{ url_for('history', page=1) }}">View session history</a>
     <a href="{{ url_for('settings') }}">Settings</a>
 </div>
 {% endblock %}

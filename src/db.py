@@ -61,6 +61,31 @@ def get_latest_sessions(amount):
         db.close()
         
     return sessions
+
+def get_latest_sessions(offset, amount):
+    db = _connect()
+    try:
+        sessions = db.execute(
+            """
+            SELECT * FROM SESSIONS
+            ORDER BY end_timestamp DESC
+            LIMIT ?
+            OFFSET ?
+            """
+        , (amount, offset)).fetchall()
+    finally:
+        db.close()
+            
+    return sessions
+
+def get_number_of_sessions():
+    db = _connect()
+    try:
+        return db.execute("SELECT COUNT(*) FROM SESSIONS").fetchone()[0]
+    finally:
+        db.close()
+
+    return 
     
 
 def add_session(session: dict):

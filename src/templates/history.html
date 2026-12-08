@@ -49,6 +49,19 @@
             </tbody>
         </table>
     </div>
+    <nav>
+        {% if current_page > 1 %}
+        <a href="{{ url_for('history', page=current_page-1) }}">previous</a>
+        {% endif %}
+
+        {% for i in range(1, number_of_pages + 1) %}
+        <a href="{{ url_for('history', page=i) }}">{{ i }}</a>
+        {% endfor %}
+        
+        {% if current_page < number_of_pages %}
+        <a href="{{ url_for('history', page=current_page+1) }}">next</a>
+        {% endif %}
+    </nav>
 </div>
 </div>
 

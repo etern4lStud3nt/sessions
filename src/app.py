@@ -20,10 +20,25 @@ def render_index():
 
 @app.route("/history", endpoint="history", methods=["GET"])
 def render_history():
+    sessions_per_page = 8
+    number_of_pages = (db.get_number_of_sessions() + (sessions_per_page - 1)) // sessions_per_page
+
+    page_query = request.values.get("page")
+    try:
+        page = int(page_query)
+        if page <= 0:
+            page = 1
+        elif page > number_of_pages:
+            page = number_of_pages
+    except:
+        page = 1
+
+    offset = (page - 1) * sessions_per_page
+
+    sessions = db.get_latest_sessions(offset, sessions_per_page)
     searched_date = request.values.get("date")
-    sessions = db.get_latest_sessions(10)
     print("passing" + str(sessions))
-    return render_template("history.html", sessions=sessions)
+    return render_template("history.html", sessions=sessions, current_page=page, number_of_pages=number_of_pages)
 
 @app.route("/settings", endpoint="settings", methods=["GET"])
 def render_settings():
